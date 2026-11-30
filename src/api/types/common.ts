@@ -7,9 +7,9 @@
 export interface Paginated<T> {
   current_page: number;
   data: T[];
-  from: number | null; // null khi trang rỗng (vd: ?page=999), cần verify
+  from: number | null;
   last_page: number;
   per_page: number;
-  to: number | null; // null khi trang rỗng, cần verify
+  to: number | null;
   total: number;
 }

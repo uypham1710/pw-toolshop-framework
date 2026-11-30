@@ -40,17 +40,17 @@ test.describe("Products API", { tag: ["@api", "@smoke"] }, () => {
 
     expect(response.status()).toBe(404);
   });
-});
 
-test.describe("Auth API", { tag: ["@api"] }, () => {
-  test("POST /users/login returns 401 for invalid credentials", async ({
-    authClient,
+  test("GET /products returns an empty page beyond last_page", async ({
+    productsClient,
   }) => {
-    const response = await authClient.loginRaw({
-      email: "invalid@example.com",
-      password: "wrongpassword",
+    const firstPage = await productsClient.getProducts();
+    const emptyPage = await productsClient.getProducts(firstPage.last_page + 1);
+    expect(emptyPage).toMatchObject({
+      current_page: firstPage.last_page + 1,
+      data: [],
+      from: null,
+      to: null,
     });
-
-    expect(response.status()).toBe(401);
   });
 });

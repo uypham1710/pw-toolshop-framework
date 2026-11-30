@@ -23,7 +23,6 @@ export class UsersClient {
     return parseJson<CreateUserResponse>(await this.registerRaw(payload));
   }
 
-  /** Cần token admin (lấy qua AuthClient.login). Không parse body vì có thể là 204. */
   async deleteUser(userId: string, adminToken: string): Promise<void> {
     await ensureOk(await this.deleteUserRaw(userId, adminToken));
   }

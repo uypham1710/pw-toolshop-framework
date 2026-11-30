@@ -1,4 +1,21 @@
-import type { APIResponse } from "@playwright/test";
+import type {
+  APIRequest,
+  APIRequestContext,
+  APIResponse,
+} from "@playwright/test";
+
+/** Tạo context gọi API Toolshop với cấu hình chung (baseURL + Accept JSON). */
+export function newApiContext(
+  request: APIRequest,
+  baseURL: string,
+): Promise<APIRequestContext> {
+  return request.newContext({
+    baseURL,
+    extraHTTPHeaders: {
+      Accept: "application/json",
+    },
+  });
+}
 
 export async function ensureOk(response: APIResponse): Promise<void> {
   if (!response.ok()) {

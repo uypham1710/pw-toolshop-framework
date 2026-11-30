@@ -4,6 +4,8 @@ import { AuthClient } from "../api/auth.client";
 import { test as base, type APIRequestContext } from "@playwright/test";
 import { config } from "../config/env";
 import { UsersClient } from "../api/users.client";
+import { newApiContext } from "../api/http";
+
 export { expect } from "@playwright/test";
 
 type ApiFixtures = {
@@ -16,12 +18,7 @@ type ApiFixtures = {
 
 export const test = base.extend<ApiFixtures>({
   apiContext: async ({ playwright }, use) => {
-    const apiContext = await playwright.request.newContext({
-      baseURL: config.apiUrl,
-      extraHTTPHeaders: {
-        Accept: "application/json",
-      },
-    });
+    const apiContext = await newApiContext(playwright.request, config.apiUrl);
     await use(apiContext);
     await apiContext.dispose();
   },
