@@ -10,10 +10,12 @@ test.describe("User API tests", { tag: ["@api"] }, () => {
     });
   });
 
+  // leak chỉ xảy ra khi DELETE hỏng, và khi đó teardown bằng DELETE cũng không dọn được.
   test("Delete user", async ({ adminToken, usersClient, authClient }) => {
     await test.step("Delete user with admin token", async () => {
+      const form = createUser();
       const createUserResponse = await usersClient.register(
-        toCreateUserRequest(createUser()),
+        toCreateUserRequest(form),
       );
       const response = await usersClient.deleteUserRaw(
         createUserResponse.id,
@@ -21,8 +23,8 @@ test.describe("User API tests", { tag: ["@api"] }, () => {
       );
       expect(response.status()).toBe(204);
       const authResponse = await authClient.loginRaw({
-        email: createUser().emailAddress,
-        password: createUser().password,
+        email: form.emailAddress,
+        password: form.password,
       });
       expect(authResponse.status()).toBe(401);
     });

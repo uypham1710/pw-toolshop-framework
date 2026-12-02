@@ -295,3 +295,11 @@ tạo hybrid test, sử dụng fixture để tạo user, dùng email/password m�
 fixture có teardown delete user sau khi chạy (dù test fail hay pass)
 **Blocker:**
 None
+
+### Day15
+**Học:**
+API test suite riêng
+**Làm:**
+Implement 10 api test cases
+**Blocker:**
+None
